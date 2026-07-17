@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-red-500: #ef4444;
+  --color-amber-400: #fbbf24;
+}
+
+@layer base {
+  :root {
+    --background: var(--color-slate-900);
+    --foreground: #f8fafc;
+    --card: var(--color-slate-800);
+    --card-foreground: #f8fafc;
+    --primary: var(--color-emerald-500);
+    --primary-foreground: #ffffff;
+    --danger: var(--color-red-500);
+    --warning: var(--color-amber-400);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  }
+  
+  .glass-card:hover {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+  }
+  @keyframes glow {
+    0% { box-shadow: 0 0 5px rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.2); }
+    50% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.6); border-color: rgba(16, 185, 129, 0.5); }
+    100% { box-shadow: 0 0 5px rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.2); }
+  }
+  @keyframes pulseSoft {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(0.98); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .animate-float {
+    animation: float 5s ease-in-out infinite;
+  }
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite;
+  }
+  .animate-pulse-soft {
+    animation: pulseSoft 2s ease-in-out infinite;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  html,
+  body,
+  #root,
+  * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  #root::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    height: 0;
+    width: 0;
+  }
+
+  .debt-theme-light {
+    background:
+      radial-gradient(circle at 8% 0%, rgba(60, 191, 132, 0.18), transparent 24rem),
+      radial-gradient(circle at 92% 12%, rgba(55, 162, 191, 0.12), transparent 22rem),
+      linear-gradient(180deg, #f7fbf6 0%, #edf5ee 56%, #eef6f3 100%) !important;
+    color: #172016 !important;
+  }
+
+  .debt-theme-light [class*="bg-[#10120f]"],
+  .debt-theme-light [class*="bg-[#111410]"],
+  .debt-theme-light [class*="bg-[#141713]"],
+  .debt-theme-light [class*="bg-[#171a16]"],
+  .debt-theme-light [class*="bg-[#191b18]"],
+  .debt-theme-light [class*="bg-[#0f110f]"] {
+    background-color: #f8fbf6 !important;
+  }
+
+  .debt-theme-light [class*="bg-[#1b1f19]"],
+  .debt-theme-light [class*="bg-[#1c201b]"],
+  .debt-theme-light [class*="bg-[#20231e]"],
+  .debt-theme-light [class*="bg-[#232721]"] {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 253, 249, 0.94)) !important;
+    box-shadow: 0 12px 30px rgba(33, 51, 38, 0.08);
+  }
+
+  .debt-theme-light [class*="bg-[#213326]"] {
+    background:
+      linear-gradient(135deg, rgba(229, 249, 235, 0.95), rgba(226, 246, 243, 0.95)) !important;
+  }
+
+  .debt-theme-light [class*="bg-[#252b24]"],
+  .debt-theme-light [class*="bg-[#2b3129]"] {
+    background-color: #eef6ed !important;
+  }
+
+  .debt-theme-light [class*="bg-[#3d1d1d]"] {
+    background-color: #fff0f0 !important;
+  }
+
+  .debt-theme-light [class*="bg-[#a9efbf]"],
+  .debt-theme-light [class*="bg-[#b8f6c7]"] {
+    background:
+      linear-gradient(135deg, #15965f 0%, #14a37b 100%) !important;
+  }
+
+  .debt-theme-light [class*="text-white"],
+  .debt-theme-light [class*="text-[#f6f3ea]"],
+  .debt-theme-light [class*="text-[#dce6d7]"],
+  .debt-theme-light [class*="text-[#dff7dc]"],
+  .debt-theme-light [class*="text-[#f0f3e8]"] {
+    color: #172016 !important;
+  }
+
+  .debt-theme-light [class*="text-[#aeb4a8]"],
+  .debt-theme-light [class*="text-[#b8b9af]"],
+  .debt-theme-light [class*="text-[#b8bdb2]"],
+  .debt-theme-light [class*="text-[#c7c9bd]"] {
+    color: #5c6958 !important;
+  }
+
+  .debt-theme-light [class*="text-[#9ee8b5]"],
+  .debt-theme-light [class*="text-[#a9efbf]"],
+  .debt-theme-light [class*="text-[#bfecc8]"] {
+    color: #0d7b4e !important;
+  }
+
+  .debt-theme-light [class*="text-[#102415]"] {
+    color: #ffffff !important;
+  }
+
+  .debt-theme-light [class*="text-[#efa8a8]"],
+  .debt-theme-light [class*="text-[#ffd6d6]"] {
+    color: #b4232f !important;
+  }
+
+  .debt-theme-light [class*="text-[#d6b756]"] {
+    color: #8a5a00 !important;
+  }
+
+  .debt-theme-light [class*="border-[#30342e]"],
+  .debt-theme-light [class*="border-[#343a32]"],
+  .debt-theme-light [class*="border-[#353a33]"],
+  .debt-theme-light [class*="border-[#3b4038]"],
+  .debt-theme-light [class*="border-[#3c473b]"],
+  .debt-theme-light [class*="border-[#41493f]"],
+  .debt-theme-light [class*="border-[#4f534a]"],
+  .debt-theme-light [class*="border-[#4f584d]"],
+  .debt-theme-light [class*="border-[#565b51]"] {
+    border-color: #d8e4d5 !important;
+  }
+
+  .debt-theme-light [class*="border-[#b8f6c7]"] {
+    border-color: #14955f !important;
+  }
+
+  .debt-theme-light input,
+  .debt-theme-light select {
+    color: #172016 !important;
+    background-color: #ffffff !important;
+    caret-color: #14955f;
+  }
+
+  .debt-theme-light input::placeholder {
+    color: #8b9486;
+  }
+
+  .debt-theme-light button:hover,
+  .debt-theme-light a:hover {
+    border-color: #b7d2b5 !important;
+  }
+
+  .debt-theme-light input[type="range"] {
+    accent-color: #14955f;
+  }
+
+  .debt-theme-light .login-shell {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(249, 253, 250, 0.94)) !important;
+    box-shadow: 0 24px 70px rgba(33, 51, 38, 0.14);
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .login-shell,
+  .login-shell * {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .login-shell section,
+  .login-shell form,
+  .login-shell label,
+  .login-shell input {
+    min-width: 0;
+    background-color: transparent !important;
+  }
+
+  .login-shell h1,
+  .login-shell h2,
+  .login-shell p,
+  .login-shell div {
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 1024px) {
+    .debt-theme-light .login-shell {
+      width: 100% !important;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .login-shell form,
+    .login-intro > div {
+      max-width: 19rem;
+      margin-inline: auto;
+    }
+  }
+
+  .debt-theme-light .login-intro {
+    background:
+      linear-gradient(145deg, rgba(230, 249, 236, 0.94), rgba(238, 250, 247, 0.88)),
+      radial-gradient(circle at top left, rgba(20, 149, 95, 0.18), transparent 22rem),
+      radial-gradient(circle at bottom right, rgba(45, 150, 180, 0.12), transparent 20rem) !important;
+  }
+
+  .debt-theme-light aside[class*="bg-[#1c201b]"] {
+    background:
+      linear-gradient(180deg, rgba(232, 249, 238, 0.94), rgba(246, 252, 247, 0.96)),
+      radial-gradient(circle at top left, rgba(20, 149, 95, 0.14), transparent 18rem) !important;
+  }
+
+  .debt-theme-dark {
+    background:
+      radial-gradient(circle at 10% 0%, rgba(42, 139, 91, 0.2), transparent 24rem),
+      radial-gradient(circle at 90% 10%, rgba(42, 120, 150, 0.14), transparent 22rem),
+      #050806 !important;
+    color: #f7fbf4 !important;
+  }
+
+  .debt-theme-dark [class*="bg-[#10120f]"],
+  .debt-theme-dark [class*="bg-[#111410]"],
+  .debt-theme-dark [class*="bg-[#141713]"],
+  .debt-theme-dark [class*="bg-[#171a16]"],
+  .debt-theme-dark [class*="bg-[#191b18]"] {
+    background-color: #070a08 !important;
+  }
+
+  .debt-theme-dark [class*="bg-[#1b1f19]"],
+  .debt-theme-dark [class*="bg-[#1c201b]"],
+  .debt-theme-dark [class*="bg-[#20231e]"],
+  .debt-theme-dark [class*="bg-[#232721]"] {
+    background:
+      linear-gradient(180deg, rgba(18, 25, 17, 0.96), rgba(12, 18, 14, 0.96)) !important;
+  }
+
+  .debt-theme-dark [class*="border-[#30342e]"],
+  .debt-theme-dark [class*="border-[#343a32]"],
+  .debt-theme-dark [class*="border-[#353a33]"],
+  .debt-theme-dark [class*="border-[#3b4038]"],
+  .debt-theme-dark [class*="border-[#3c473b]"],
+  .debt-theme-dark [class*="border-[#41493f]"],
+  .debt-theme-dark [class*="border-[#4f534a]"],
+  .debt-theme-dark [class*="border-[#4f584d]"],
+  .debt-theme-dark [class*="border-[#565b51]"] {
+    border-color: #263021 !important;
+  }
+
+  .debt-theme-default [class*="bg-[#1b1f19]"],
+  .debt-theme-default [class*="bg-[#1c201b]"],
+  .debt-theme-default [class*="bg-[#20231e]"],
+  .debt-theme-default [class*="bg-[#232721]"] {
+    background:
+      linear-gradient(180deg, rgba(31, 37, 29, 0.98), rgba(24, 30, 23, 0.98)) !important;
+  }
+
+  .debt-theme-default [class*="bg-[#a9efbf]"],
+  .debt-theme-default [class*="bg-[#178a58]"],
+  .debt-theme-default [class*="bg-[#1f8a5b]"] {
+    background:
+      linear-gradient(135deg, #16a365 0%, #13a085 100%) !important;
+  }
+}
